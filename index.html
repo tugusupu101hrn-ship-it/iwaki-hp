@@ -3478,6 +3478,26 @@
          the class and keeps its manual snap rail, unchanged. */
       #news .news-grid.news-marquee { scroll-snap-type: none; }
       .is-unpublished { display: none !important; }
+
+      /* CREATOR — sage band, white-framed photos, text outside the frame */
+      section.block.creators-band, .creators-band {
+        background: #6b7268; color: #f2f3ef;
+        box-shadow: 0 0 0 100vmax #6b7268; clip-path: inset(0 -100vmax);
+      }
+      .creators-title { text-align: center; font-weight: 300; font-size: clamp(26px,4vw,38px); letter-spacing: .38em; text-indent: .38em; margin: 0 0 14px; color: #f7f7f4; }
+      .creators-lead { text-align: center; font-size: 14px; font-weight: 300; line-height: 2.1; color: #e4e7df; max-width: 640px; margin: 0 auto clamp(36px,5vw,54px); }
+      .creators-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,5vw,72px); max-width: 980px; margin: 0 auto; }
+      @media (max-width: 720px) { .creators-grid { grid-template-columns: 1fr; max-width: 480px; } }
+      .creator-card .frame { background: #f8f8f6; padding: 12px 12px 0; }
+      .creator-card .frame img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+      .creator-card .name { text-align: center; color: #222; font-size: 19px; font-weight: 400; letter-spacing: .04em; padding: 16px 0 18px; margin: 0; }
+      .creator-card .roles { font-size: 14.5px; font-weight: 300; line-height: 1.9; color: #eef0ea; margin: 26px 0 0; }
+      .creator-card .bio { font-size: 13.5px; font-weight: 300; line-height: 2.05; color: #dde1d8; margin: 16px 0 0; }
+      .creator-card .links { font-size: 12.5px; margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; }
+      .creator-card .links a { color: #f2f3ef; text-decoration: none; border-bottom: 1px solid rgba(242,243,239,.45); padding-bottom: 2px; }
+      .creators-more { text-align: center; margin-top: clamp(36px,5vw,52px); font-size: 13px; letter-spacing: .08em; }
+      .creators-more a { color: #f2f3ef; text-decoration: none; border-bottom: 1px solid rgba(242,243,239,.45); padding-bottom: 3px; }
+      #viewCreators .creators-band { padding: clamp(44px,6vw,72px) clamp(20px,4vw,48px); margin-top: 8px; }
     </style>
   <!-- Microsoft Clarity (Film K, project zrzlun6jpa, 2026-12-13取得) -->
 <script type="text/javascript">
@@ -3569,6 +3589,7 @@
         <a href="#/services">サービス一覧</a>
         <a href="#/planner">AIプランナー</a>
         <a href="#/about">会社概要</a>
+        <a href="#/creators">クリエイター</a>
         <a href="#/faq">よくある質問</a>
         <span class="header-contact"><span class="label">お電話でのご相談</span><a href="tel:+818018913093">080-1891-3093</a></span>
         <a class="btn small" href="#/contact">お問い合わせ</a>
@@ -4097,6 +4118,34 @@
           <span class="nl">Company</span>
           <a href="#/about">会社概要・代表挨拶を詳しく見る &gt;</a>
         </div>
+      </section>
+
+
+      <!-- ================= CREATOR ================= -->
+      <section class="block creators-band" id="creators">
+        <h2 class="creators-title">CREATOR</h2>
+        <p class="creators-lead">Film Kの映像は、代表の岩城を中心に、撮影・編集・写真のクリエイターとともにつくっています。案件ごとに最適な体制を組み、企画から最終チェックまで一貫して対応します。</p>
+        <div class="creators-grid">
+          <article class="creator-card">
+            <div class="frame">
+              <img src="assets/creator-iwaki.jpg" alt="菜の花畑で撮影する岩城圭佑" loading="lazy" />
+              <p class="name">Keisuke Iwaki</p>
+            </div>
+            <p class="roles">CEO / Videographer / Photographer / Director<br />Video Editor / Drone Pilot</p>
+            <p class="bio">航空自衛隊で整備士として8年勤務したのち、映像制作へ。表情の小さな変化や言葉の奥の気持ちをくみ取るインタビューと、静かな余韻を残す構成が持ち味。企画・撮影・編集・最終チェックを担当。</p>
+            <p class="links"><a href="https://www.instagram.com/keisuke_iwaki_film/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></p>
+          </article>
+          <article class="creator-card">
+            <div class="frame">
+              <img src="assets/creator-ayaka.jpg" alt="カメラを持つ堤あやか" loading="lazy" />
+              <p class="name">Ayaka Tsutsumi</p>
+            </div>
+            <p class="roles">Photographer</p>
+            <p class="bio">北海道・石狩を拠点に、馬と人、そしてその土地に流れる時間を写真に残すフォトグラファー。牧場・企業・馬関連事業の撮影、作品制作・プリント販売。アスアスラボ協賛カメラマン。</p>
+            <p class="links"><a href="https://www.instagram.com/ayaka_hokkaido/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://ayakatsutsumi.myportfolio.com" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></p>
+          </article>
+        </div>
+        <p class="creators-more"><a href="#/creators">クリエイターページを見る &gt;</a></p>
       </section>
 
       <!-- ================= NEWS ================= -->
@@ -7980,6 +8029,57 @@
       </div>
     </main>
 
+
+    <!-- ================= CREATOR PAGE ================= -->
+    <main id="viewCreators" hidden>
+      <div class="corp-wrap">
+        <nav class="breadcrumb" aria-label="パンくず">
+          <a href="#top">トップ</a><span class="sep" aria-hidden="true">＞</span>
+          <span class="here" aria-current="page">クリエイター</span>
+        </nav>
+        <div class="corp-head">
+          <p class="sec-tag"><span class="no">08</span><span class="dash" aria-hidden="true"></span><span class="lbl">Creator</span></p>
+          <h1 class="corp-title">クリエイター</h1>
+          <p class="corp-lead">Film Kとともにつくる、撮影・編集・写真のクリエイターをご紹介します。案件ごとに最適な体制を組み、企画から最終チェックまで一貫して対応します。</p>
+        </div>
+        <section class="creators-band c-reveal" aria-label="クリエイター一覧">
+          <h2 class="creators-title">CREATOR</h2>
+          <div class="creators-grid">
+          <article class="creator-card">
+            <div class="frame">
+              <img src="assets/creator-iwaki.jpg" alt="菜の花畑で撮影する岩城圭佑" loading="lazy" />
+              <p class="name">Keisuke Iwaki</p>
+            </div>
+            <p class="roles">CEO / Videographer / Photographer / Director<br />Video Editor / Drone Pilot</p>
+            <p class="bio">航空自衛隊で整備士として8年勤務したのち、映像制作へ。表情の小さな変化や言葉の奥の気持ちをくみ取るインタビューと、静かな余韻を残す構成が持ち味。企画・撮影・編集・最終チェックを担当。</p>
+            <p class="links"><a href="https://www.instagram.com/keisuke_iwaki_film/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></p>
+          </article>
+          <article class="creator-card">
+            <div class="frame">
+              <img src="assets/creator-ayaka.jpg" alt="カメラを持つ堤あやか" loading="lazy" />
+              <p class="name">Ayaka Tsutsumi</p>
+            </div>
+            <p class="roles">Photographer</p>
+            <p class="bio">北海道・石狩を拠点に、馬と人、そしてその土地に流れる時間を写真に残すフォトグラファー。牧場・企業・馬関連事業の撮影、作品制作・プリント販売。アスアスラボ協賛カメラマン。</p>
+            <p class="links"><a href="https://www.instagram.com/ayaka_hokkaido/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://ayakatsutsumi.myportfolio.com" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></p>
+          </article>
+          </div>
+        </section>
+        <section class="corp-contact c-reveal" aria-label="お問い合わせ">
+          <p class="en">Contact</p>
+          <h2>まずは、その一言から。</h2>
+          <p>ご相談・お見積もりは無料です。「こんな動画、できる？」——その一言だけで大丈夫です。</p>
+          <p class="tel"><a href="tel:+818018913093">080-1891-3093</a></p>
+          <p class="reply">お問い合わせへの返信目安　24時間以内</p>
+          <a class="btn" href="#/contact">無料で相談する</a>
+        </section>
+        <div class="corp-back-row">
+          <a href="#creators">← トップのクリエイターへ戻る</a>
+          <a href="#top">トップへ戻る →</a>
+        </div>
+      </div>
+    </main>
+
     <!-- ================= FAQ PAGE =================
          The questions a corporate contact person actually asks,
          as quiet ruled accordion rows — the accordion behaviour
@@ -9295,6 +9395,7 @@
           ["viewPlanner", "#/planner", "AIプランナー・料金シミュレーター | 合同会社 Film K"],
           ["viewBehind", "#/behind", "現場の裏側 | 合同会社 Film K"],
           ["viewAbout", "#/about", "会社概要・代表挨拶 | 合同会社 Film K"],
+          ["viewCreators", "#/creators", "クリエイター | 合同会社 Film K"],
           ["viewFaq", "#/faq", "よくある質問 | 合同会社 Film K"],
           ["viewContact", "#/contact", "お問い合わせ | 合同会社 Film K"],
           ["viewPrivacy", "#/privacy", "プライバシーポリシー | 合同会社 Film K"],
