@@ -3493,6 +3493,8 @@
       .creator-card .name { text-align: center; color: #222; font-size: 19px; font-weight: 400; letter-spacing: .04em; padding: 16px 0 18px; margin: 0; }
       .creator-card .roles { font-size: 14.5px; font-weight: 300; line-height: 1.9; color: #eef0ea; margin: 26px 0 0; }
       .creator-card .bio { font-size: 13.5px; font-weight: 300; line-height: 2.05; color: #dde1d8; margin: 16px 0 0; }
+      .creator-card .detail { font-size: 13.5px; font-weight: 300; line-height: 2.05; color: #dde1d8; margin: 14px 0 0; }
+      .creator-card .can { font-size: 12.5px; font-weight: 300; line-height: 1.95; color: #eef0ea; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(242,243,239,.28); }
       .creator-card .links { font-size: 12.5px; margin: 16px 0 0; display: flex; gap: 20px; flex-wrap: wrap; }
       .creator-card .links a { color: #f2f3ef; text-decoration: none; border-bottom: 1px solid rgba(242,243,239,.45); padding-bottom: 2px; }
       .creators-more { text-align: center; margin-top: clamp(36px,5vw,52px); font-size: 13px; letter-spacing: .08em; }
@@ -8051,7 +8053,10 @@
               <p class="name">Keisuke Iwaki</p>
             </div>
             <p class="roles">CEO / Videographer / Photographer / Director<br />Video Editor / Drone Pilot</p>
-            <p class="bio">航空自衛隊で整備士として8年勤務したのち、映像制作へ。表情の小さな変化や言葉の奥の気持ちをくみ取るインタビューと、静かな余韻を残す構成が持ち味。企画・撮影・編集・最終チェックを担当。</p>
+            <p class="bio">航空自衛隊で整備士として8年勤務したのち、映像制作へ。仲間との思い出を撮って喜んでもらえたことが、映像の原点です。</p>
+            <p class="detail">Film Kでは企画・撮影・編集・最終チェックまでを一貫して担当しています。大切にしているのは「届き方を設計する」こと。映像は伝えるだけでなく、見る人が受け手から参加者に変わる体験として設計します。表情の小さな変化や言葉の奥の気持ちをくみ取るインタビュー、説明しすぎず静かな余韻を残す構成が持ち味です。撮る前の「聞く時間」をいちばん大事にし、打ち合わせの雑談から出てくる「あ、それです」という一言を、映像の芯にしていきます。</p>
+            <p class="detail">企業PR・採用動画、社内広報、イベント記録、写真撮影、ドローン空撮（二等無人航空機操縦士・国土交通省航空局承認）、プロジェクションマッピングまで対応。北海道全域、全国出張も可能です。</p>
+            <p class="can">担当できること：企画・構成／インタビュー／撮影／編集・カラーグレーディング／ドローン空撮／プロジェクションマッピング</p>
             <p class="links"><a href="https://www.instagram.com/keisuke_iwaki_film/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></p>
           </article>
           <article class="creator-card">
@@ -8060,7 +8065,9 @@
               <p class="name">Ayaka Tsutsumi</p>
             </div>
             <p class="roles">Photographer</p>
-            <p class="bio">北海道・石狩を拠点に、馬と人、そしてその土地に流れる時間を写真に残すフォトグラファー。牧場・企業・馬関連事業の撮影、作品制作・プリント販売。アスアスラボ協賛カメラマン。</p>
+            <p class="bio">北海道・石狩を拠点に活動するフォトグラファー。馬と人、そしてその土地に流れる時間をテーマに、馬と共に生きる風景を写真に残しています。</p>
+            <p class="detail">Film Kでは写真撮影を担当。映像の現場で、その場の空気や人の表情を一枚に残すスチール撮影で協力しています。牧場・企業・馬関連事業の撮影のほか、作品制作とプリント販売も行い、撮影は北海道を拠点に全国で対応しています。アスアスラボ協賛カメラマン。</p>
+            <p class="can">担当できること：写真撮影／牧場・企業・馬関連事業の撮影／作品制作・プリント販売</p>
             <p class="links"><a href="https://www.instagram.com/ayaka_hokkaido/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://ayakatsutsumi.myportfolio.com" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></p>
           </article>
           </div>
@@ -8167,8 +8174,8 @@
         </div>
 
 
-        <!-- お問い合わせフォーム：非表示（電話・メールの導線のみ残す。フォーム再開時に hidden を外す） -->
-        <section class="corp-section c-reveal is-unpublished" aria-labelledby="contact-form-title" hidden>
+        <!-- お問い合わせフォーム：/api/contact（Vercel Function）へ送信し、Resend経由でメール転送 -->
+        <section class="corp-section c-reveal" aria-labelledby="contact-form-title">
           <div class="corp-sec-head">
             <p class="en">Form</p>
             <h2 id="contact-form-title">フォームでのお問い合わせ</h2>
@@ -8206,10 +8213,13 @@
               <label for="cfMessage">ご相談内容<span class="req">必須</span></label>
               <textarea id="cfMessage" name="message" placeholder="作りたいもの、時期の目安、気になっていることなど、分かる範囲でお書きください。まだ決まっていないことは、そのままで大丈夫です。" required></textarea>
             </div>
-            <div class="cf-actions">
-              <button class="btn" type="submit">送信する</button>
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label>ウェブサイト<input type="text" id="cfWebsite" name="website" tabindex="-1" autocomplete="off" /></label>
             </div>
-            <p class="cf-status" id="contactFormStatus" role="status" hidden><b>このモックでは、フォームの送信は行われません。</b><br />公開時はこのフォームからそのまま送信できる形になります。モックの確認中は、お電話（<a href="tel:+818018913093">080-1891-3093</a>）または<a href="mailto:tugu.supu.10.1.hrn@gmail.com?subject=映像制作の相談（Film K）">メール</a>でご連絡ください。</p>
+            <div class="cf-actions">
+              <button class="btn" type="submit" id="cfSubmit">送信する</button>
+            </div>
+            <p class="cf-status" id="contactFormStatus" role="status" hidden></p>
             <p class="cf-note">ご提供いただいた情報は、ご返信・ご提案・お見積もりの目的のみに利用し、ご本人の同意なく第三者へ提供することはございません。</p>
           </form>
         </section>
@@ -9508,19 +9518,52 @@
           if (href === "#") return;
           goTo(href);
         });
-                /* ---- contact form : a mock, it sends nothing ----
-           Submitting shows the in-page note that says so, in
-           place of any fake "sent" state, and points to the
-           phone and mail routes. */
+                /* ---- contact form : posts to /api/contact ----
+           The Vercel Function forwards the message by email
+           (Resend). Honeypot + minimum fill time guard spam. */
         var contactForm = document.getElementById("contactForm");
         if (contactForm) {
+          var cfStartedAt = Date.now();
           contactForm.addEventListener("submit", function (ev) {
             ev.preventDefault();
             var st = document.getElementById("contactFormStatus");
-            if (st) {
+            var btn = document.getElementById("cfSubmit");
+            function showStatus(html) {
+              if (!st) return;
+              st.innerHTML = html;
               st.hidden = false;
               st.scrollIntoView({ block: "nearest", behavior: "smooth" });
             }
+            var payload = {
+              name: document.getElementById("cfName").value,
+              company: document.getElementById("cfCompany").value,
+              email: document.getElementById("cfEmail").value,
+              tel: document.getElementById("cfTel").value,
+              type: document.getElementById("cfType").value,
+              message: document.getElementById("cfMessage").value,
+              website: document.getElementById("cfWebsite").value,
+              startedAt: cfStartedAt
+            };
+            if (btn) { btn.disabled = true; btn.textContent = "送信中…"; }
+            fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            }).then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                if (res.ok && data.ok) {
+                  contactForm.reset();
+                  cfStartedAt = Date.now();
+                  showStatus("<b>送信しました。ありがとうございます。</b><br />通常、24時間以内にご返信いたします。お急ぎの場合はお電話（<a href=\"tel:+818018913093\">080-1891-3093</a>）でご連絡ください。");
+                } else {
+                  showStatus("<b>" + (data.error || "送信に失敗しました。") + "</b><br />お手数ですが、お電話（<a href=\"tel:+818018913093\">080-1891-3093</a>）または<a href=\"mailto:tugu.supu.10.1.hrn@gmail.com?subject=映像制作の相談（Film K）\">メール</a>でご連絡ください。");
+                }
+              });
+            }).catch(function () {
+              showStatus("<b>送信に失敗しました。</b><br />お手数ですが、お電話（<a href=\"tel:+818018913093\">080-1891-3093</a>）または<a href=\"mailto:tugu.supu.10.1.hrn@gmail.com?subject=映像制作の相談（Film K）\">メール</a>でご連絡ください。");
+            }).finally(function () {
+              if (btn) { btn.disabled = false; btn.textContent = "送信する"; }
+            });
           });
         }
         /* ---- AI planner : three questions, answered in place ----
